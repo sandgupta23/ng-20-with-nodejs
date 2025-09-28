@@ -1,22 +1,23 @@
 {
   "version": 2,
+  "buildCommand": "npm run build",
   "builds": [
     {
       "src": "server/**/*.js",
       "use": "@vercel/node"
     },
     {
-      "src": "dist/petroTrack/browser/index.html",
+      "src": "dist/ng-20/browser/index.html",
       "use": "@vercel/static"
     },
     {
-      "src": "dist/petroTrack/browser/(.*)",
+      "src": "dist/ng-20/browser/(.*)",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/server/server.js" },
     { "handle": "filesystem" },
-    { "src": "/.*", "dest": "/dist/petroTrack/browser/index.html" }
+    { "src": "/.*", "dest": "/dist/ng-20/browser/index.html" }
   ]
 }
